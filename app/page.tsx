@@ -3,15 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 import { ShoppingBag, Menu, X, MessageCircle, Home as HomeIcon } from "lucide-react";
 import { HeroSection } from "./components/home/HeroSection";
-import { TrustBadges } from "./components/home/TrustBadges";
 import { BenefitsSection } from "./components/home/BenefitsSection";
 import { HowToUseSection } from "./components/home/HowToUseSection";
 import { TestimonialsSection } from "./components/home/TestimonialsSection";
 import { SocialMediaSection } from "./components/home/SocialMediaSection";
-import { FAQSection } from "./components/home/FAQSection";
 import { OrderWizard } from "./components/order/OrderWizard";
-import { CountdownTimer } from "./components/CountdownTimer";
-import { RecentPurchasesToast } from "./components/RecentPurchasesToast";
 
 export default function Home() {
   const [showSticky, setShowSticky] = useState(false);
@@ -30,9 +26,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      <CountdownTimer />
-      <RecentPurchasesToast />
+    <div className="min-h-screen bg-white selection:bg-rose-100 selection:text-rose-900">
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100">
@@ -53,7 +47,6 @@ export default function Home() {
             {[
               { href: '#benefits', label: 'المميزات' },
               { href: '#reviews', label: 'التقييمات' },
-              { href: '#faq', label: 'الأسئلة' },
             ].map((link) => (
               <a
                 key={link.href}
@@ -89,7 +82,6 @@ export default function Home() {
           <div className="md:hidden border-t border-stone-100 bg-white px-4 py-4 flex flex-col gap-3">
             <a href="#benefits" onClick={() => setMobileMenuOpen(false)} className="text-sm text-stone-600 py-1">المميزات</a>
             <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="text-sm text-stone-600 py-1">التقييمات</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-sm text-stone-600 py-1">الأسئلة</a>
             <button
               onClick={scrollToOrder}
               className="bg-rose-500 text-white font-semibold py-2.5 rounded-lg text-sm mt-1"
@@ -101,8 +93,9 @@ export default function Home() {
       </header>
 
       {/* SECTIONS */}
-      <HeroSection onScrollToOrder={scrollToOrder} />
-      <TrustBadges />
+      <div className="py-4">
+        <HeroSection onScrollToOrder={scrollToOrder} />
+      </div>
 
       <div id="benefits">
         <BenefitsSection />
@@ -110,15 +103,11 @@ export default function Home() {
 
       <HowToUseSection />
 
-      <div id="reviews">
+      <div id="reviews" className="py-8">
         <TestimonialsSection />
       </div>
 
       <SocialMediaSection />
-
-      <div id="faq">
-        <FAQSection />
-      </div>
 
       <div ref={orderSectionRef}>
         <OrderWizard />
@@ -145,7 +134,6 @@ export default function Home() {
               <ul className="space-y-2 text-sm">
                 <li><a href="#benefits" className="hover:text-rose-400 transition-colors">المميزات</a></li>
                 <li><a href="#reviews" className="hover:text-rose-400 transition-colors">التقييمات</a></li>
-                <li><a href="#faq" className="hover:text-rose-400 transition-colors">الأسئلة الشائعة</a></li>
               </ul>
             </div>
 

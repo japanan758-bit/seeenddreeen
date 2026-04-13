@@ -9,12 +9,12 @@ interface HeroSectionProps {
 
 export function HeroSection({ onScrollToOrder }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-white py-10 md:py-20">
-      {/* خلفية ناعمة */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-50 rounded-full -translate-y-1/2 translate-x-1/3 opacity-60" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-50 rounded-full translate-y-1/2 -translate-x-1/3 opacity-50" />
+    <section className="relative overflow-hidden bg-[#faf9f8] py-8 md:py-16">
+      {/* خلفية مبسطة */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-50 rounded-full -translate-y-1/2 translate-x-1/3" />
       </div>
+
 
       <div className="max-w-5xl mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">

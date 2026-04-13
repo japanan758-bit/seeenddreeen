@@ -5,9 +5,9 @@ import { testimonials } from '@/lib/content/testimonials';
 
 export function TestimonialsSection() {
   return (
-    <section className="py-14 md:py-20 bg-white">
+    <section className="py-10 md:py-14 bg-white">
       <div className="max-w-5xl mx-auto px-4">
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <span className="inline-block bg-rose-50 text-rose-500 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-rose-100">
             آراء حقيقية
           </span>

@@ -3,56 +3,50 @@
 const benefits = [
   {
     emoji: '✨',
-    title: 'نضارة فورية',
-    description: 'توهج طبيعي من أول استخدام',
+    title: 'نضارة طبيعية',
+    description: 'تركيبة مركزة تمنح بشرتك إشراقاً فورياً ونعومة فائقة.',
   },
   {
-    emoji: '💧',
-    title: 'ترطيب عميق',
-    description: 'يمتص بسرعة ويترك البشرة ناعمة',
-  },
-  {
-    emoji: '🕐',
-    title: 'مكافحة الشيخوخة',
-    description: 'يقلل التجاعيد والخطوط الدقيقة',
-  },
-  {
-    emoji: '🌸',
-    title: 'بشرة مشرقة',
-    description: 'يخفف البقع الداكنة والتصبغات',
-  },
-  {
-    emoji: '🛡️',
-    title: 'حماية قوية',
-    description: 'مضادات أكسدة طبيعية 100%',
+    emoji: '🌿',
+    title: 'مكونات نقية',
+    description: 'طبيعي 100%، خالي من المواد الكيميائية الضارة والبارابين.',
   },
   {
     emoji: '⭐',
     title: 'نتائج مضمونة',
-    description: '93% لاحظن فرق خلال أسبوعين',
+    description: 'أكثر من 93% من العميلات لاحظن فرقاً حقيقياً خلال أسبوعين.',
   },
 ];
 
 export function BenefitsSection() {
   return (
-    <section className="py-14 md:py-20 bg-white">
+    <section className="py-10 md:py-14 bg-white">
       <div className="max-w-5xl mx-auto px-4">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-2">
-            لماذا سيروم الجمال؟
-          </h2>
-          <p className="text-stone-400 text-sm">فوائد حقيقية تثبتها التجارب</p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {benefits.map((b, i) => (
             <div
               key={i}
-              className="group bg-stone-50 hover:bg-rose-50 rounded-2xl p-5 transition-all duration-200 border border-transparent hover:border-rose-100"
+              className="text-center p-6"
             >
-              <span className="text-3xl block mb-3">{b.emoji}</span>
-              <h3 className="font-bold text-stone-800 text-sm md:text-base mb-1">{b.title}</h3>
-              <p className="text-stone-400 text-xs leading-relaxed">{b.description}</p>
+              <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                {b.emoji}
+              </div>
+              <h3 className="font-bold text-stone-800 text-lg mb-3">{b.title}</h3>
+              <p className="text-stone-500 text-sm leading-relaxed">{b.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* أيقونات الثقة المدمجة بشكل بسيط */}
+        <div className="flex flex-wrap justify-center gap-6 md:gap-12 border-t border-stone-50 pt-8 opacity-70">
+          {[
+            { label: 'شحن سريع لكافة المحافظات', icon: '🚚' },
+            { label: 'الدفع عند الاستلام', icon: '🤝' },
+            { label: 'ضمان استرجاع 14 يوم', icon: '✅' },
+          ].map((item, i) => (
+            <div key={i} className="flex items-center gap-2 text-stone-400 text-xs font-medium">
+              <span>{item.icon}</span>
+              <span>{item.label}</span>
             </div>
           ))}
         </div>
@@ -60,3 +54,4 @@ export function BenefitsSection() {
     </section>
   );
 }
+

@@ -11,7 +11,7 @@ export const orderSchema = z
     phone: z
       .string()
       .regex(
-        /^01[0-9]{9}$/,
+        /^01[0125]\d{8}$/,
         "رقم الهاتف يجب أن يتكون من 11 رقماً ويبدأ بـ 01",
       ),
     email: z
@@ -33,9 +33,8 @@ export const orderSchema = z
     paymentProof: z.string().nullable().optional(),
     transferNumber: z
       .string()
-      .min(1, "يجب إدخال رقم المحول")
       .regex(
-        /^01[0-9]{9}$/,
+        /^01[0125]\d{8}$/,
         "رقم المحول يجب أن يتكون من 11 رقماً ويبدأ بـ 01",
       ),
     transferName: z.string().min(3, "يرجى إدخال اسم المحول (الاسم المسجل بالمحفظة)"),
@@ -58,21 +57,12 @@ export const orderSchema = z
       path: ["city"],
     },
   )
-  .refine(
-    () => {
-      // paymentProof اختياري - العميل ممكن يبعته على واتساب مباشرة
-      return true;
-    },
-    {
-      message: "يجب إرفاق صورة الإيصال لطريقة الدفع المختارة",
-      path: ["paymentProof"],
-    },
-  )
+
   .refine(
     (data) => {
-      // Require transfer details if payment method is selected
+      // Require transfer details
       if (["vodafone", "instapay"].includes(data.paymentMethod)) {
-        return data.transferNumber && data.transferName;
+        return !!data.transferNumber && !!data.transferName;
       }
       return true;
     },
@@ -80,6 +70,9 @@ export const orderSchema = z
       message: "يجب إدخال بيانات التحويل (رقم المحول واسم المحول)",
       path: ["transferNumber"],
     },
-  );
+  )
+  // إزالة إجبارية رفع الإيصال - يصبح اختياري ويمكن إرساله على الواتساب مباشرة
+
+
 
 export type OrderSchemaType = z.infer<typeof orderSchema>;

@@ -51,7 +51,7 @@ export const prepareWhatsAppMessage = (data: FormData): string => {
   const lines: string[] = [
     "🌟 *طلب جديد - دفع مسبق* 🌟",
     "",
-    `📦 *المنتج:* سيروم كيكة`,
+    `📦 *المنتج:* سيروم الجمال`,
     `🔢 *الكمية:* ${data.quantity} قطعة`,
     `💰 *الإجمالي:* ${data.totalPrice} ج.م`,
     "",
@@ -76,7 +76,7 @@ export const prepareWhatsAppMessage = (data: FormData): string => {
   if (data.paymentProof) {
     lines.push(`• إيصال التحويل: ${data.paymentProof}`);
   } else {
-    lines.push(`• إيصال التحويل: سيتم إرساله`);
+    lines.push(`• ⚠️ إيصال التحويل: يرجى إرسال صورة الإيصال هنا في المحادثة شكراً لك ✅`);
   }
 
   if (data.orderNotes?.trim()) {

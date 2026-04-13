@@ -25,39 +25,31 @@ const platforms = [
 
 export function SocialMediaSection() {
   return (
-    <section className="py-14 md:py-20 bg-white">
+    <section className="py-8 bg-[#fafafa]">
       <div className="max-w-5xl mx-auto px-4">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-2">
-            تابعينا
-          </h2>
-          <p className="text-stone-400 text-sm">شاركينا تجربتك وشوفي تجارب غيرك</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {platforms.map((p, i) => (
-            <a
-              key={i}
-              href={p.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 bg-stone-50 hover:bg-rose-50 border border-stone-100 hover:border-rose-200 rounded-2xl p-5 transition-all duration-200"
-            >
-              <div className={`w-14 h-14 ${p.bg} rounded-2xl flex items-center justify-center text-2xl shrink-0`}>
-                {p.emoji}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <span className="font-bold text-stone-800">{p.name}</span>
-                  <span className="text-xs text-stone-400 bg-stone-100 px-2 py-0.5 rounded-full">{p.followers}</span>
-                </div>
-                <p className="text-xs text-stone-400 truncate">{p.description}</p>
-              </div>
-              <ExternalLink className="w-4 h-4 text-stone-300 group-hover:text-rose-400 transition-colors shrink-0" />
-            </a>
-          ))}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-100 bg-white p-8 rounded-3xl">
+          <div>
+            <h2 className="text-xl font-bold text-stone-900 mb-1">تابعينا للمزيد</h2>
+            <p className="text-stone-400 text-sm">شاركينا تجاربك وشوفي نتائج عميلاتنا يومياً</p>
+          </div>
+          
+          <div className="flex gap-4">
+            {platforms.map((p, i) => (
+              <a
+                key={i}
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2.5 bg-stone-50 hover:bg-rose-50 rounded-xl border border-stone-100 hover:border-rose-100 transition-all text-sm font-semibold text-stone-700"
+              >
+                <span>{p.emoji}</span>
+                <span>{p.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
+

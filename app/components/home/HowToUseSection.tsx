@@ -23,9 +23,9 @@ const steps = [
 
 export function HowToUseSection() {
   return (
-    <section className="py-14 md:py-20 bg-stone-50">
+    <section className="py-10 md:py-14 bg-stone-50">
       <div className="max-w-5xl mx-auto px-4">
-        <div className="text-center mb-10">
+        <div className="text-center mb-6">
           <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-2">
             طريقة الاستخدام
           </h2>
